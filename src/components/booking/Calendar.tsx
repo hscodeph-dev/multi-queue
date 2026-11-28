@@ -1,14 +1,14 @@
 "use client";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { addDays, bookingConfig, isBookableDate, nowInTz } from "@/lib/booking";
+import { addDays, isBookableDate, nowInTz, policy, type Availability } from "@/lib/booking";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function Calendar({ value, onChange, now }: { value: string; onChange: (d: string) => void; now: Date }) {
+export function Calendar({ value, onChange, now, av }: { value: string; onChange: (d: string) => void; now: Date; av: Availability }) {
   const today = nowInTz(now).date;
-  const last = addDays(today, bookingConfig.advanceDays);
+  const last = addDays(today, policy.advanceDays);
   const [ym, setYm] = useState({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 });
   const first = new Date(Date.UTC(ym.y, ym.m, 1));
   const lead = first.getUTCDay();
@@ -38,7 +38,7 @@ export function Calendar({ value, onChange, now }: { value: string; onChange: (d
           const d = new Date(Date.UTC(ym.y, ym.m, day));
           const inMonth = day >= 1 && day <= dim;
           const date = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
-          const ok = inMonth && isBookableDate(date, now);
+          const ok = inMonth && isBookableDate(date, av, now);
           const sel = ok && value === date;
           return (
             <button key={i} type="button" role="gridcell" disabled={!ok} aria-selected={sel} aria-label={ok ? `${date}, available` : undefined}
@@ -53,7 +53,7 @@ export function Calendar({ value, onChange, now }: { value: string; onChange: (d
           );
         })}
       </div>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Dots mark days on the default schedule (Mon to Fri). Live availability arrives in Phase 5.</p>
+      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Dots mark days with open times.</p>
     </div>
   );
 }

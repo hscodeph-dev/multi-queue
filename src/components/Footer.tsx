@@ -12,7 +12,7 @@ export function Footer() {
           <p className={`max-w-xs text-sm ${muted}`}>One platform, many businesses, each with its own private queue.</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-2 text-sm">
-          {[...nav, { href: "/faq", label: "FAQ" }, { href: "/privacy", label: "Privacy Policy" }, { href: "/terms", label: "Terms and Conditions" }].map((n) => (
+          {[...nav, { href: "/account/login", label: "Login User Account" }, { href: "/account/register", label: "Register Account" }, { href: "/login", label: "Queue Dashboard Login" }, { href: "/faq", label: "FAQ" }, { href: "/privacy", label: "Privacy Policy" }, { href: "/terms", label: "Terms and Conditions" }].map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-primary">{n.label}</Link>
           ))}
         </nav>

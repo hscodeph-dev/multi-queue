@@ -15,7 +15,8 @@ export async function createClient() {
       cookies: {
         getAll: () => store.getAll(),
         setAll: (list: CookieToSet[]) => {
-          try { list.forEach(({ name, value, options }) => store.set(name, value, options)); } catch {}
+          const sessionOnly = store.get("mq_session_only")?.value === "1"; // set at login when "Remember session" is unticked
+          try { list.forEach(({ name, value, options }) => store.set(name, value, sessionOnly ? { ...options, maxAge: undefined, expires: undefined } : options)); } catch {}
         },
       },
     }

@@ -18,7 +18,8 @@ export function Header() {
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {nav.map((n) => <Link key={n.href} href={n.href} className={link(n.href)} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>)}
-          <Link href="/login" className={`${btnPrimary} ml-2 !py-2 text-sm`}>Login</Link>
+          <Link href="/account/register" className="ml-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Register Account</Link>
+          <Link href="/account/login" className={`${btnPrimary} !py-2 text-sm`}>Login User Account</Link>
         </nav>
         <button className="rounded-lg p-2 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
           {open ? <X /> : <Menu />}
@@ -26,7 +27,7 @@ export function Header() {
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className={`${container} flex flex-col gap-1 pb-4 lg:hidden`}>
-          {[...nav, { href: "/login", label: "Login" }].map((n) => (
+          {[...nav, { href: "/account/login", label: "Login User Account" }, { href: "/account/register", label: "Register Account" }].map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={link(n.href)}>{n.label}</Link>
           ))}
         </nav>

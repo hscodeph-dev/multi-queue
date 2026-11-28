@@ -28,7 +28,7 @@ export const features = [
 ];
 
 export const steps = [
-  { title: "Book an appointment", text: "Tell us about your business and pick a time to talk." },
+  { title: "Book an appointment", text: "Tell us about your business and the dates you need access." },
   { title: "Get approved", text: "We review your request and set your access dates. You receive an email to create your password." },
   { title: "Set up and share your QR", text: "Add your counters, concerns and staff, then print your QR code." },
   { title: "Serve customers", text: "Call, skip, transfer and complete tickets from one live screen." },
