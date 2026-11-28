@@ -2,8 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Multi-Queue Management System",
-  description: "Multi-tenant queue management for businesses.",
+  title: { default: "Multi-Queue | Queue management for every business", template: "%s | Multi-Queue" },
+  description: "One platform where each business runs its own queue: QR check-in, live counters and a customer portal.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,10 +1,14 @@
-# Phase 1 Testing
-| # | Test | Expected | Status |
-|---|------|----------|--------|
-| 1 | `npm install` | completes | Passed (build environment) |
-| 2 | `npm run lint` (tsc) | no errors | Passed (build environment) |
-| 3 | `npm run build` | build succeeds | Passed (build environment, dummy env values) |
-| 4 | Run migration in Supabase | no errors | Not Tested (needs your project) |
-| 5 | GET /api/health | `{"ok":true}` | Not Tested (needs your project) |
-| 6 | Vercel deploy | live page loads | Not Tested |
-Known limitations: no auth, UI, storage buckets or seed users yet.
+# Testing
+## Phase 1 (verified by you)
+Migrations 0001/0002, local and live `/api/health`, GitHub push, Vercel deploy: Passed.
+
+## Phase 2
+| Test | Status |
+|---|---|
+| `npm install`, type check, `npm run build` (Next 16) | Passed (build environment) |
+| `npm audit` | Passed: 0 vulnerabilities |
+| All 10 pages return HTTP 200, unknown URL returns 404 (production server) | Passed (build environment) |
+| Visual check, navigation, mobile menu, dark mode in a real browser | Not Tested (please check) |
+| Keyboard navigation and screen reader review | Not Tested |
+| Live Vercel deployment | Not Tested |
+Known limitations: forms are previews (disabled); contact details are placeholders; no Motion library yet.

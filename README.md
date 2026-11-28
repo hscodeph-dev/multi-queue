@@ -1,5 +1,5 @@
 # Multi-Queue Management System
-Multi-tenant queue management (Next.js + Supabase). **Current: Phase 1 of 16** (setup + database architecture).
+Multi-tenant queue management (Next.js + Supabase). **Current: Phase 2 of 16** (public website).
 
 ## Requirements
 Node.js 20+ LTS, Git, a Supabase project.
