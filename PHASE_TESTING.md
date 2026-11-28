@@ -12,3 +12,17 @@ Migrations 0001/0002, local and live `/api/health`, GitHub push, Vercel deploy: 
 | Keyboard navigation and screen reader review | Not Tested |
 | Live Vercel deployment | Not Tested |
 Known limitations: forms are previews (disabled); contact details are placeholders; no Motion library yet.
+
+## Phase 2.5 (Book an Appointment)
+| Test | Status |
+|---|---|
+| Type check and production build | Passed (build environment) |
+| All routes return 200 on production server | Passed (build environment) |
+| Date logic: weekends, past dates, dates beyond 60 days disabled; weekdays enabled | Passed (script) |
+| Slot logic: today's past slots disabled, 12 slots per day | Passed (script) |
+| Validation: bad email, bad phone, 501-character purpose, "Other" without custom type rejected | Passed (script) |
+| Calendar shows real current month; month navigation in a browser | Not Tested |
+| Date highlight, time dropdown updates, counter, loading state in a browser | Not Tested |
+| Duplicate-submit prevention (button disabled while sending) | Not Tested |
+| Real booking submission | Not Tested (Phase 5, not implemented) |
+| Mobile, tablet, desktop layout; light/dark mode; match to reference | Not Tested |
