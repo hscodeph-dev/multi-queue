@@ -1,5 +1,17 @@
 # Changelog
 
+## Complete UI/UX enhancement (before Phase 7)
+- New design system: white background, Primary #2563EB, Secondary Blue #3B82F6, Accent Purple #7C3AED, slate neutrals, rounded cards, soft shadows, blue gradient buttons. Light mode is the default; dark mode is now optional (toggle in the navbar and dashboard header, remembered on the device) instead of following the computer's setting.
+- Shared public navigation and footer on every public page (Home, Features, How It Works, About, Book Appointment, Contact, Register Account, Login User Account); footer social icons appear only when real addresses are added in `src/lib/site.ts`.
+- Redesigned pages: Homepage, Features, How It Works, About, Contact, Register Account, Login User Account, Book an Appointment, Super Admin Dashboard (overview with live statistics, queue activity chart, business status chart, recent appointments and recent activities) and the Business Owner Account Portal (same dashboard shell, white sidebar).
+- Book an Appointment: visitors can preview and fill in the form without logging in. Clicking Request Appointment while signed out opens a centered "Sign in to Continue" dialog (portal on the page body, fixed full-screen overlay, scroll lock, Escape and backdrop close, keyboard focus trap). Nothing is submitted. The server still rejects signed-out booking calls and ignores any owner id sent by the browser.
+- Booking draft: kept in this browser tab only (sessionStorage, never any password) and restored after login or registration; login and register links return to the booking page. Registration and login accept a `next=/book-appointment` return.
+- Booking form keeps the Date From / Date To range picker with automatic duration, the operating-days choice (Weekdays only, Weekends only, Both; default Both) and the purpose counter. The meeting calendar and meeting date/time are NOT included, as requested.
+- Honest content: product previews are labeled "Demo data"; About figures are labeled as goals; no testimonials; the Contact form validates but says clearly that online delivery is not connected yet (with an "Open in my email app" fallback); the map is a link to Google Maps; no "Continue with Google" button because Google sign-in is not set up.
+- Registration safety fix: if the server key is missing or Supabase fails, registration shows a message instead of the generic error page, and logs the real reason.
+- No new dependencies. No database migration. No new environment variables. Components are custom accessible Tailwind components (shadcn/ui and Recharts are not installed); charts are small SVG components.
+- Not included: Phase 7. Illustrations are original vector art, not the photographs in the reference images.
+
 ## Phase 6.5 update: simpler booking (no meeting date or time)
 - Booking form: removed the meeting calendar and the preferred appointment date and time. The page now has the requested dashboard access range (Date From / Date To), the purpose, and "Your Information". Duration is still calculated automatically (inclusive days).
 - Removed the "Requested operating days" choice from the form. The value is still saved with every request (always "Weekdays and weekends") and still shown to the Super Admin and owner, so nothing else changes.

@@ -114,3 +114,30 @@ Known limitations: forms are previews (disabled); contact details are placeholde
 | Booking form in a browser: no calendar or time field, range picker works, request saves | Not Tested |
 | Admin and owner lists show the Submitted column; Reschedule is gone | Not Tested |
 | Unverified-email login message | Not Tested |
+
+## UI/UX enhancement (tested in a real headless browser against the production build)
+| Test | Status |
+|---|---|
+| Production build and type check | Passed |
+| Homepage, Features, How It Works, About, Contact, Register, Login, Book Appointment render | Passed |
+| Visual review against references: Homepage, Booking page, Modal, Register, Login, Contact | Passed (reviewed; Contact overlap found and fixed) |
+| Visual review: Features, How It Works, About | Not Tested (rendered and overflow-checked only) |
+| White background by default; dark mode off until chosen | Passed |
+| No horizontal scrolling on every public page at 320, 375 and 768 px | Passed (after fixing the booking title at 320 px) |
+| Visitor can preview and use the booking form without redirect | Passed |
+| Unauthenticated Request Appointment opens the dialog and sends no request | Passed |
+| Dialog centered horizontally and vertically at 320, 375, 768, 1024, 1440 (0 px offset, page scrolled) | Passed |
+| Dialog stays centered when the page is scrolled; background scroll locked | Passed |
+| Dialog on mobile fits the screen (288x554 at 320x640) | Passed |
+| Close button, Escape key and backdrop close the dialog; scroll unlocked | Passed |
+| Login, Register and Queue Dashboard links point to the right routes | Passed |
+| Draft kept while the dialog opens and closes, and restored after leaving to log in and returning; contains no password | Passed |
+| Date range selection and duration; weekday/weekend operating-day choices | Passed |
+| Direct unauthenticated call to the booking server action is rejected (code AUTH), also with a forged owner id | Passed |
+| Direct unauthenticated call to an admin server action redirects to login | Passed |
+| Signed-out visits to /admin, /dashboard, /employee, /account/* redirect to login | Passed |
+| Super Admin dashboard and Account Portal with real data | Not Tested (need a signed-in session on your Supabase) |
+| Authenticated booking submission and appearance in My Appointments | Not Tested |
+| Login and registration with your Supabase | Not Tested |
+| Dark mode appearance across pages | Not Tested |
+| Existing Phase 1-6.5 features with real data | Not Tested |

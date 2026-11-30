@@ -30,20 +30,33 @@ export async function registerAction(_p: AccState, f: FormData): Promise<AccStat
   const d = parsed.data;
   if (!rateLimit(`register:${await ip()}`, 5, 60 * 60_000)) return { error: "Too many sign-up attempts. Please try again later." };
 
-  const { data: taken } = await createAdminClient().from("profiles").select("id").eq("username", d.username).maybeSingle();
-  if (taken) return { error: "That username is already taken." };
+  try {
+    const { data: taken } = await createAdminClient().from("profiles").select("id").eq("username", d.username).maybeSingle();
+    if (taken) return { error: "That username is already taken." };
+  } catch (e) {
+    console.error("Registration: username check failed:", (e as Error).message); // usually a missing SUPABASE_SERVICE_ROLE_KEY
+    return { error: "Registration is temporarily unavailable. Please try again later or contact support." };
+  }
 
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
-    email: d.email, password: d.password,
-    options: { emailRedirectTo: `${siteUrl()}/auth/callback?next=/account/dashboard`,
-      data: { full_name: d.fullName, username: d.username, phone: d.phone, business_name: d.businessName, business_type: d.businessType } },
-  });
+  const next = f.get("next") === "/book-appointment" ? "/book-appointment" : "/account/dashboard";
+  let data, error;
+  try {
+    ({ data, error } = await (await createClient()).auth.signUp({
+      email: d.email, password: d.password,
+      options: { emailRedirectTo: `${siteUrl()}/auth/callback?next=${next}`,
+        data: { full_name: d.fullName, username: d.username, phone: d.phone, business_name: d.businessName, business_type: d.businessType } },
+    }));
+  } catch (e) {
+    console.error("Registration: signUp threw:", (e as Error).message);
+    return { error: "Registration is temporarily unavailable. Please try again later." };
+  }
   if (error) {
-    console.error("signUp:", error.message);
+    console.error("signUp failed:", error.code, error.status, error.message);
+    if (error.code === "over_email_send_rate_limit" || /rate limit/i.test(error.message)) return { error: "Too many sign-up emails were sent just now. Please wait a while and try again." };
+    if (error.code === "weak_password") return { error: "That password is too weak. Choose a longer one." };
     return { error: /already|registered/i.test(error.message) ? "An account with this email may already exist. Try logging in instead." : "We could not create your account. Try a different username or email." };
   }
-  if (data.session) redirect("/account/dashboard"); // email confirmation is off in Supabase
+  if (data.session) redirect(next); // email confirmation is off in Supabase
   return { ok: true, message: "Check your email and click the verification link to finish creating your account." };
 }
 
@@ -77,7 +90,7 @@ export async function accountLoginAction(_p: AccState, f: FormData): Promise<Acc
   const s = await getSession();
   const next = str(f, "next");
   if (s?.roles.includes("super_admin")) redirect("/admin");
-  redirect(/^\/account\/[a-z-]+(\/[0-9a-f-]{36})?$/.test(next) ? next : homeFor(s).startsWith("/account") ? homeFor(s) : "/account/dashboard");
+  redirect(next === "/book-appointment" || /^\/account\/[a-z-]+(\/[0-9a-f-]{36})?$/.test(next) ? next : homeFor(s).startsWith("/account") ? homeFor(s) : "/account/dashboard");
 }
 
 export async function accountSignOutAction() {

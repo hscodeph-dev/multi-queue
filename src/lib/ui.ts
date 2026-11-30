@@ -1,7 +1,9 @@
 const btn = "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-export const btnPrimary = `${btn} bg-primary text-white shadow-sm hover:opacity-90`;
-export const btnGhost = `${btn} border border-slate-300 hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800`;
+export const btnPrimary = `${btn} bg-gradient-to-r from-primary to-secondary text-white shadow-md shadow-blue-500/20 hover:brightness-110`;
+export const btnGradient = `${btn} bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow-lg shadow-blue-500/25 hover:-translate-y-0.5 hover:brightness-110`;
+export const btnOutline = `${btn} border border-primary/40 bg-white text-primary hover:bg-blue-50 dark:bg-transparent dark:hover:bg-slate-800`;
+export const btnGhost = `${btn} border border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-600 dark:bg-transparent dark:hover:bg-slate-800`;
 export const card = "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800";
-export const muted = "text-slate-600 dark:text-slate-300";
+export const muted = "text-slate-500 dark:text-slate-400";
 export const container = "mx-auto w-full max-w-6xl px-4 sm:px-6";
-export const input = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100";
+export const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary/30 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100";

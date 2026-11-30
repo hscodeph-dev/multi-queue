@@ -7,6 +7,8 @@ export const site = {
   phone: "+63 900 000 0000",
   address: "Taguig, Metro Manila, Philippines",
   hours: "Mon to Fri, 9:00 AM to 5:00 PM (PHT)",
+  // Add the real profile addresses to show the icons in the footer. Empty means hidden (no dead links).
+  social: { facebook: "", x: "", instagram: "", linkedin: "", youtube: "" } as Record<string, string>,
 };
 
 export const nav = [

@@ -42,3 +42,6 @@ Extract the new ZIP over a backup of your project, keep `.env.local`, run only t
 1. Optional backup first (Database > Backups).
 2. SQL Editor: run `supabase/migrations/0007_remove_meeting_slot.sql` once. It must be run before using the new booking form, otherwise saving a request fails because the meeting columns are still required.
 3. No new environment variables.
+
+## UI/UX enhancement
+No Supabase migration is required and there are no new environment variables. Extract the ZIP over a backup of your project, keep `.env.local`, delete any files that the new version removed (see the list in CHANGELOG), run `npm install` and `npm run dev`, then push to the same GitHub repository.

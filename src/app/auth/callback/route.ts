@@ -16,6 +16,6 @@ export async function GET(request: NextRequest) {
   else if (code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
 
   // Fixed destinations only: never redirect to a caller-supplied address.
-  const next = ["/set-password", "/account/dashboard"].includes(q.get("next") ?? "") ? q.get("next")! : "/set-password";
+  const next = ["/set-password", "/account/dashboard", "/book-appointment"].includes(q.get("next") ?? "") ? q.get("next")! : "/set-password";
   return NextResponse.redirect(new URL(ok ? next : "/login?error=link", request.url));
 }

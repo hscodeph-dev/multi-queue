@@ -13,3 +13,11 @@ export const fmtLastDay = (iso?: string | null) => (iso ? fmtDate(new Date(new D
 export const fmtDays = (from?: string | null, to?: string | null) => (from && to ? `${fmtDate(`${from}T12:00:00+08:00`)} to ${fmtDate(`${to}T12:00:00+08:00`)}` : "-");
 /** YYYY-MM-DD of an instant in Manila time (for date inputs). */
 export const ymd = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
+/** "5 minutes ago", "3 hours ago", "2 days ago". */
+export function timeAgo(iso: string, now = Date.now()) {
+  const s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000));
+  if (s < 60) return "just now";
+  const m = Math.floor(s / 60); if (m < 60) return `${m} minute${m === 1 ? "" : "s"} ago`;
+  const h = Math.floor(m / 60); if (h < 24) return `${h} hour${h === 1 ? "" : "s"} ago`;
+  const d = Math.floor(h / 24); return `${d} day${d === 1 ? "" : "s"} ago`;
+}
